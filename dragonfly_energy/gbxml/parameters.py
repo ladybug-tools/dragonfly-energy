@@ -73,7 +73,8 @@ class GBXMLParameters(object):
         """Create default GBXMLParameters for export to TRACE 700."""
         geometry_format = GBXMLGeometryFormat(
             exclude_shades=True, exclude_plenums=True,
-            rect_geo_format='SimpleArea', ignore_multipliers=True
+            rect_geo_format='SimpleArea', ignore_multipliers=True,
+            explicit_true_north=True
         )
         name_format = GBXMLNameFormat(
             ground_face_type='SlabOnGrade',
@@ -103,7 +104,7 @@ class GBXMLParameters(object):
         """Create default GBXMLParameters for export to EnergyPro."""
         geometry_format = GBXMLGeometryFormat(
             triangulate_openings=True, triangulate_non_planar=True,
-            ignore_multipliers=True
+            ignore_multipliers=True, explicit_true_north=True
         )
         name_format = GBXMLNameFormat(
             reset_geometry_ids=True,
