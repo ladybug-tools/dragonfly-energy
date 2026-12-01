@@ -1,2 +1,2 @@
 dragonfly-core==1.77.41
-honeybee-energy==1.128.11
+honeybee-energy==1.128.12
