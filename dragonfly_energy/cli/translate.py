@@ -713,9 +713,9 @@ def model_to_idf(
 
     # reset the IDs to be derived from the display_names if requested
     if geometry_names:
-        model.reset_ids()
+        hb_model.reset_ids()
     if resource_names:
-        model.properties.energy.reset_resource_ids()
+        hb_model.properties.energy.reset_resource_ids()
 
     # set the schedule directory in case it is needed
     sch_directory = None
