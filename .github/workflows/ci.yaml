@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.10', '3.12']
+        python-version: ['3.13']
 
     steps:
       - uses: actions/checkout@v2
@@ -41,7 +41,7 @@ jobs:
       - name: set up Python
         uses: actions/setup-python@v2
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - name: set up node  # we need node for for semantic release
         uses: actions/setup-node@v4
         with:
@@ -76,20 +76,6 @@ jobs:
           -H "Accept: application/vnd.github.everest-preview+json" \
           -d '{"event_type": "dragonfly_energy_release", "client_payload": {"version": "${{ steps.new_release.outputs.tag }}"}}' \
           -u ladybugbot:$DEPS_TOKEN
-      - name: sleep for 5 minutes for PyPI update
-        if: contains(steps.new_release.outputs.tag, '.')
-        run: sleep 300s
-        shell: bash
-      - name: Update pollination-dragonfly-energy
-        if: contains(steps.new_release.outputs.tag, '.')
-        env:
-          DISPATCH_REPO: pollination/dragonfly-energy
-          DEPS_TOKEN: ${{ secrets.DEPS_UPDATING }}
-        run: |
-          curl -X POST https://api.github.com/repos/$DISPATCH_REPO/dispatches \
-          -H "Accept: application/vnd.github.everest-preview+json" \
-          -d '{"event_type": "dragonfly_energy_release", "client_payload": {"version": "${{ steps.new_release.outputs.tag }}"}}' \
-          -u ladybugbot:$DEPS_TOKEN
 
   docs:
     name: Generate docs
@@ -101,7 +87,7 @@ jobs:
       - name: set up Python
         uses: actions/setup-python@v2
         with:
-          python-version: '3.12'
+          python-version: '3.13'
       - name: install dependencies
         run: |
           pip install -U .
